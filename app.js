@@ -204,7 +204,7 @@ function adicionarObservacao(linha, jogo) {
   });
 }
 
-function adicionarJogo(jogo, componente = false) {
+function adicionarJogo(grupo, jogo, componente = false) {
   const linha = modelo.content.firstElementChild.cloneNode(true);
   linha.classList.toggle("vendido", jogo.vendido);
   linha.classList.toggle("componente", componente);
@@ -223,8 +223,7 @@ function adicionarJogo(jogo, componente = false) {
   if (jogo.preco !== null) valor = dinheiro.format(jogo.preco);
   linha.querySelector(".valor").textContent = valor;
 
-  // Cada corpo reúne o jogo e sua possível linha de observação.
-  tabela.createTBody().append(linha);
+  grupo.append(linha);
   adicionarObservacao(linha, jogo);
 }
 
@@ -233,9 +232,11 @@ function exibirTabela() {
   tabela.querySelectorAll("tbody").forEach(grupo => grupo.remove());
 
   for (const anuncio of resultado) {
-    adicionarJogo(anuncio);
+    const grupo = tabela.createTBody();
+    grupo.classList.toggle("combo", anuncio.componentes.length > 0);
+    adicionarJogo(grupo, anuncio);
     for (const componente of anuncio.componentes) {
-      adicionarJogo(componente, true);
+      adicionarJogo(grupo, componente, true);
     }
   }
 

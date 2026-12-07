@@ -337,7 +337,7 @@ tbody th {
   }
 }
 
-/* Cada tbody contém um jogo e, quando aberta, a observação desse jogo. */
+/* Cada anúncio reúne seus componentes e observações em um mesmo bloco. */
 @media (max-width: 800px) {
   .catalogo {
     border: 0;
@@ -425,6 +425,42 @@ tbody th {
   #jogos .observacao p {
     margin: 0;
   }
+
+  /* O preço pertence ao combo. Os itens usam linhas compactas no mesmo bloco. */
+  #jogos .combo {
+    border-left: 3px solid var(--verde);
+  }
+
+  #jogos .combo > tr:first-child:not(.vendido) {
+    background: #edf3ee;
+  }
+
+  #jogos .combo > tr {
+    border-radius: 0;
+  }
+
+  #jogos .componente {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: center;
+    gap: 2px 10px;
+    padding: 7px 12px;
+    border-top: 1px solid var(--borda);
+  }
+
+  #jogos .componente .valor,
+  #jogos .componente td[data-titulo]::before {
+    display: none;
+  }
+
+  #jogos .componente .acoes {
+    grid-column: 3;
+    justify-self: end;
+  }
+
+  #jogos .componente .acoes .rotulo::after {
+    content: none;
+  }
+
 }
 
 @media (max-width: 520px) {
