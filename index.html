@@ -1,102 +1,105 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mesa de Jogos | Jogos à venda</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
-</head>
-<body>
-  <header class="cabecalho">
-    <div class="largura">
-      <span class="marca"><span aria-hidden="true">⚄</span> Mesa de Jogos</span>
-      <span>⌖ &nbsp; Varginha e região</span>
-    </div>
-  </header>
-
-  <main class="largura">
-    <section class="hero">
-      <div class="chamada">
-        <p class="eyebrow">Coleção de Luiz Flávio Felizardo</p>
-        <h1>Jogos à venda<span>.</span></h1>
-        <p class="subtitle">Jogos de tabuleiro, expansões e combos da coleção.</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mesa de Jogos | Jogos à venda</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="cabecalho">
+      <div class="largura">
+        <span class="marca"><span aria-hidden="true">⚄</span> Mesa de Jogos</span>
+        <span>⌖ &nbsp; Varginha e região</span>
       </div>
-      <div class="art" aria-hidden="true">
-        <i class="tile"></i>
-        <i class="tile t2"></i>
-        <b class="meeple"></b>
-        <i class="die">⚄</i>
-        <i class="die die2">⚁</i>
+    </header>
+
+    <main class="largura">
+      <section class="hero">
+        <div class="chamada">
+          <p class="eyebrow">Coleção de Luiz Flávio Felizardo</p>
+          <h1>Jogos à venda<span>.</span></h1>
+          <p class="subtitle">Jogos de tabuleiro, expansões e combos da coleção.</p>
+          <p class="subtitle">Whatsapp: (35) 98857-5758</p>
+        </div>
+        <div class="art" aria-hidden="true">
+          <i class="tile"></i>
+          <i class="tile t2"></i>
+          <b class="meeple"></b>
+          <i class="die">⚄</i>
+          <i class="die die2">⚁</i>
+        </div>
+      </section>
+
+      <form id="filtros" role="search" aria-label="Filtrar jogos">
+        <label class="busca">
+          Buscar por nome
+          <input id="busca" type="search" placeholder="Nome do jogo ou expansão" />
+        </label>
+        <label>
+          Estado
+          <select id="estado">
+            <option value="">Todos</option>
+          </select>
+        </label>
+        <label>
+          Idioma
+          <select id="idioma">
+            <option value="">Todos</option>
+          </select>
+        </label>
+        <label>
+          Preço máximo (R$)
+          <input id="teto" type="number" min="0" step="0.01" placeholder="Sem limite" />
+        </label>
+        <label>
+          Ordenar por
+          <select id="ordem">
+            <option value="az">Nome de A a Z</option>
+            <option value="za">Nome de Z a A</option>
+            <option value="menor">Menor preço</option>
+            <option value="maior">Maior preço</option>
+          </select>
+        </label>
+        <button type="reset">Limpar</button>
+      </form>
+
+      <div class="resumo">
+        <p id="contagem" aria-live="polite"></p>
+        <button type="button" id="atualizar">Atualizar planilha</button>
       </div>
-    </section>
+      <p id="aviso" role="status">Carregando a planilha…</p>
 
-    <form id="filtros" role="search" aria-label="Filtrar jogos">
-      <label class="busca">
-        Buscar por nome
-        <input id="busca" type="search" placeholder="Nome do jogo ou expansão">
-      </label>
-      <label>
-        Estado
-        <select id="estado"><option value="">Todos</option></select>
-      </label>
-      <label>
-        Idioma
-        <select id="idioma"><option value="">Todos</option></select>
-      </label>
-      <label>
-        Preço máximo (R$)
-        <input id="teto" type="number" min="0" step="0.01" placeholder="Sem limite">
-      </label>
-      <label>
-        Ordenar por
-        <select id="ordem">
-          <option value="az">Nome de A a Z</option>
-          <option value="za">Nome de Z a A</option>
-          <option value="menor">Menor preço</option>
-          <option value="maior">Maior preço</option>
-        </select>
-      </label>
-      <button type="reset">Limpar</button>
-    </form>
+      <div class="catalogo">
+        <table id="jogos" aria-label="Jogos à venda">
+          <thead>
+            <tr>
+              <th scope="col">Nome do jogo</th>
+              <th scope="col">Valor</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Idioma</th>
+              <th scope="col">Observações</th>
+            </tr>
+          </thead>
+        </table>
+      </div>
+    </main>
 
-    <div class="resumo">
-      <p id="contagem" aria-live="polite"></p>
-      <button type="button" id="atualizar">Atualizar planilha</button>
-    </div>
-    <p id="aviso" role="status">Carregando a planilha…</p>
-
-    <div class="catalogo">
-      <table id="jogos" aria-label="Jogos à venda">
-        <thead>
-          <tr>
-            <th scope="col">Nome do jogo</th>
-            <th scope="col">Valor</th>
-            <th scope="col">Estado</th>
-            <th scope="col">Idioma</th>
-            <th scope="col">Observações</th>
-          </tr>
-        </thead>
-      </table>
-    </div>
-  </main>
-
-  <!-- O JavaScript preenche uma cópia deste modelo para cada linha visível. -->
-  <template id="modelo-jogo">
-    <tr>
-      <th scope="row">
-        <span class="nome"></span>
-        <span class="selo" hidden>Vendido</span>
-      </th>
-      <td class="valor" data-titulo="Valor"></td>
-      <td class="estado" data-titulo="Estado"></td>
-      <td class="idioma" data-titulo="Idioma"></td>
-      <td class="acoes">
-        <button type="button" aria-expanded="false">
-          <span aria-hidden="true">👁</span> <span class="rotulo">Ver</span>
-        </button>
-      </td>
-    </tr>
-  </template>
-</body>
+    <!-- O JavaScript preenche uma cópia deste modelo para cada linha visível. -->
+    <template id="modelo-jogo">
+      <tr>
+        <th scope="row">
+          <span class="nome"></span>
+          <span class="selo" hidden>Vendido</span>
+        </th>
+        <td class="valor" data-titulo="Valor"></td>
+        <td class="estado" data-titulo="Estado"></td>
+        <td class="idioma" data-titulo="Idioma"></td>
+        <td class="acoes">
+          <button type="button" aria-expanded="false"><span aria-hidden="true">👁</span> <span class="rotulo">Ver</span></button>
+        </td>
+      </tr>
+    </template>
+  </body>
 </html>
